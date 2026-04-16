@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="single.css">
+</head>
+<body>
+    
+    <main>
+         <div class="game-title">
+            <h1><span class="x">X</span> Tic Tac <span class="o">O</span></h1>
+            <p>Single Player Mode - Play vs Computer</p>
+        </div>
+
+        <header id="header">
+              <div class="player player-active" id="X-player"
+              onclick="ChoosePlayer('X')">
+                X
+              </div>
+              <h3 id="titleHeader">Choose</h3>
+              <div class="player" id="O-player"
+               onclick="ChoosePlayer('O')">
+                O
+              </div>
+        </header>
+        <div id="box">
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+            <div class="boxs"></div>
+        </div>
+        <div class="footer">&copy; M.Gulam Mohiuddin</div>
+        <button id="restartBtn">
+            Restart
+        </button>
+    </main>
+    <script src="single.js"></script>
+</body>
+</html>

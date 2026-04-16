@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Emoji Catcher Pro</title>
+    <link rel="stylesheet" href="EmojiCatcher.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="ui-layer">
+            <div id="score-stats">
+                <div>Score: <span id="score">0</span></div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">Best: <span id="high-score">0</span></div>
+            </div>
+            <div id="player-display"></div>
+        </div>
+        
+        <div id="start-screen" class="overlay">
+            <h1>Emoji Catcher 🍎</h1>
+            <p>Catch the fruits, avoid the bombs!</p>
+            <input type="text" id="player-name" placeholder="Enter your name..." maxlength="12" autocomplete="off">
+            <button onclick="initiateGame()">Start Game</button>
+        </div>
+
+        <div id="basket">🧺</div>
+        
+       <div id="game-over" class="overlay" style="display: none;">
+    <h1>Game Over! 😵</h1>
+    <p id="final-stats"></p>
+    
+    <div id="leaderboard">
+        <h3>🏆 Top Players</h3>
+        <table id="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+        </table>
+    </div>
+
+    <button onclick="resetGame()">Try Again</button>
+</div>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="point-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="over-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="EmojiCatcher.js"></script>
+</body>
+</html>

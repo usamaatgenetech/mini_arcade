@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced IT Quiz Game</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">💻</span>
+                    <h1>IT Quiz Master</h1>
+                </div>
+                <div class="header-controls">
+                    <button id="soundToggle" class="control-btn" title="Toggle Sound">
+                        <span class="sound-icon">🔊</span>
+                    </button>
+                    <button id="themeToggle" class="control-btn" title="Toggle Theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+      
+            <div id="startScreen" class="screen active">
+                <div class="screen-content">
+                    <div class="hero">
+                        <div class="hero-emoji">🎯</div>
+                        <h2>Welcome to IT Quiz Master</h2>
+                        <p>Test your IT knowledge with 50 challenging questions</p>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="playerName">Your Name</label>
+                            <input type="text" id="playerName" placeholder="Enter your name" maxlength="50">
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Difficulty Level</label>
+                            <div class="difficulty-buttons">
+                                <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                                <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+                                <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                            </div>
+                        </div>
+
+                        <button id="startBtn" class="btn btn-primary btn-large">
+                            Start Quiz
+                        </button>
+                        <button id="viewLeaderboardBtn" class="btn btn-secondary btn-large">
+                            View Leaderboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quizScreen" class="screen">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span id="questionCounter">Question 1 of 50</span>
+                        <span id="timer" class="timer">15s</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-content">
+                    <h3 id="questionText" class="question-text"></h3>
+                    <div id="optionsContainer" class="options-container"></div>
+                </div>
+
+                <div class="quiz-footer">
+                    <div class="score-display">
+                        Score: <span id="scoreDisplay">0</span> / <span id="totalQuestions">50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <div class="screen-content">
+                    <div class="results-container">
+                        <div class="results-emoji" id="resultsEmoji">🎉</div>
+                        <h2 id="playerNameDisplay"></h2>
+                        <div class="difficulty-badge" id="difficultyBadge"></div>
+
+                        <div class="score-section">
+                            <div class="final-score" id="finalScore">0/50</div>
+                            <div class="percentage" id="percentage">0%</div>
+                        </div>
+
+                        <p id="performanceMessage" class="performance-message"></p>
+
+                        <div class="results-buttons">
+                            <button id="tryAgainBtn" class="btn btn-primary btn-large">
+                                Try Again
+                            </button>
+                            <button id="viewLeaderboardFromResultsBtn" class="btn btn-secondary btn-large">
+                                View Leaderboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboardScreen" class="screen">
+                <div class="screen-content">
+                    <div class="leaderboard-header">
+                        <h2>🏆 Leaderboard</h2>
+                        <button id="backFromLeaderboardBtn" class="btn-back" title="Back">←</button>
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="easy">Easy</button>
+                        <button class="filter-btn" data-filter="medium">Medium</button>
+                        <button class="filter-btn" data-filter="hard">Hard</button>
+                    </div>
+
+                    <div id="leaderboardContent" class="leaderboard-content"></div>
+
+                    <button id="clearLeaderboardBtn" class="btn btn-danger">
+                        Clear Leaderboard
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 IT Quiz Master. Challenge yourself with 50 IT-related questions.</p>
+        </footer>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    
+    <script src="questions.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

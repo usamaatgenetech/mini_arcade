@@ -1,0 +1,238 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    user-select: none;
+    color: white;
+
+}
+main{
+    background-color: #0a0519;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.game-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.game-title h1{
+   font-size:42px;
+    letter-spacing:2px;
+    margin-bottom:30px;
+}
+
+.game-title h1 .x{ color:#1892ea; }
+.game-title h1 .o{ color:#a737ff; }
+
+.game-title p{
+  opacity:.7;
+    margin-bottom:15px;
+}
+#header{
+    display: flex;
+    width: 235px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    }
+    
+#header .player{
+    background-color: #17122a;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 12px;
+    border: solid 4px #17122a;
+    opacity: 0.3s;
+
+}
+
+#header .player:hover{
+    border: solid 4px #2a2343;
+
+}
+
+#header .player-active{
+    opacity: 1;
+    border: solid 4px #2a2343 ;
+}
+#header #X-player{
+    color: #1892ea;
+
+}
+#header #O-player{
+    color: #a737ff;
+    
+}
+#box{
+   display: grid;
+   grid-template-columns: repeat(3 , 70px);
+      grid-template-rows: repeat(3 , 70px);
+gap: 12px;
+}
+
+#box .boxs{
+    background-color:#17122a ;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s background;
+
+
+}
+#box .boxs:hover{
+    background:#2a2343 ;
+}
+#restartBtn{
+  width: 235px;
+    max-width: 90%;
+    background:linear-gradient(135deg,#2da8ff,#b84dff);
+    padding: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    visibility: hidden;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+}
+
+#restartBtn:hover{
+    background-color: #2a2343;
+    transform: translateY(-2px);
+    box-shadow:0 10px 25px rgba(184,77,255,0.35);
+
+}
+.footer{
+     margin-top:30px;
+    margin-bottom: 10px;
+    font-size:13px;
+    opacity:.5;
+}
+/* ================= RESPONSIVE MEDIA QUERIES ================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    #box{
+        grid-template-columns: repeat(3, 60px);
+        grid-template-rows: repeat(3, 60px);
+        gap: 10px;
+    }
+
+    #box .boxs{
+        font-size: 32px;
+    }
+
+    #header{
+        width: 200px;
+    }
+
+    #header .player{
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+
+    #restartBtn{
+        width: 200px;
+        font-size: 15px;
+    }
+
+    .game-title h1{
+        font-size: 36px;
+    }
+
+    .game-title p{
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #box{
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(3, 50px);
+        gap: 8px;
+    }
+
+    #box .boxs{
+        font-size: 28px;
+    }
+
+    #header{
+        width: 180px;
+    }
+
+    #header .player{
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    #restartBtn{
+        width: 180px;
+        font-size: 14px;
+    }
+
+    .game-title h1{
+        font-size: 32px;
+    }
+
+    .game-title p{
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    #box{
+        grid-template-columns: repeat(3, 45px);
+        grid-template-rows: repeat(3, 45px);
+        gap: 6px;
+    }
+
+    #box .boxs{
+        font-size: 24px;
+    }
+
+    #header{
+        width: 150px;
+    }
+
+    #header .player{
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    #restartBtn{
+        width: 160px;
+        font-size: 13px;
+    }
+
+    .game-title h1{
+        font-size: 28px;
+    }
+
+    .game-title p{
+        font-size: 12px;
+    }
+
+    .footer{
+        font-size: 11px;
+    }
+}

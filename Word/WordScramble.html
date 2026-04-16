@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Scramble Game</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.0/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="WordScramble.css">
+</head>
+<body>
+    <div class="game-container">
+ 
+        <header class="game-header">
+            <h1 class="game-title">Word Scramble Game</h1>
+            <p class="game-subtitle">Unscramble the letters to find the word</p>
+        </header>
+
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-label">Score:</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Level:</span>
+                <span class="stat-value" id="level">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Streak:</span>
+                <span class="stat-value" id="streak">0</span>
+            </div>
+        </div>
+
+        <div class="game-main">
+     
+            <div class="hint-section">
+                <p class="hint-label">Hint:</p>
+                <p class="hint-text" id="hint">Waiting for game to start...</p>
+            </div>
+
+            <div class="scrambled-section">
+                <p class="scrambled-label">Unscramble:</p>
+                <div class="scrambled-word" id="scrambledWord">
+
+                </div>
+            </div>
+
+            <div class="input-section">
+                <input 
+                    type="text" 
+                    id="answerInput" 
+                    class="answer-input" 
+                    placeholder="Type your answer here..."
+                    autocomplete="off"
+                >
+                <button class="btn btn-submit" id="submitBtn">Submit</button>
+            </div>
+
+        
+            <div class="feedback-message" id="feedback"></div>
+
+       
+            <button class="btn btn-hint" id="hintBtn">Get Hint</button>
+
+            <button class="btn btn-skip" id="skipBtn">Skip</button>
+        </div>
+
+        <div id="gameOverDialog" class="dialog-overlay" style="display: none;">
+            <div class="dialog-content">
+                <h2 class="dialog-title">Game Over!</h2>
+                <div class="game-over-stats">
+                    <p><span class="label">Final Score:</span> <span class="value" id="finalScore">0</span></p>
+                    <p><span class="label">Words Guessed:</span> <span class="value" id="wordsGuessed">0</span></p>
+                    <p><span class="label">Accuracy:</span> <span class="value" id="accuracy">0%</span></p>
+                </div>
+                <button class="btn btn-primary" id="restartBtn">Play Again</button>
+                <button class="btn btn-secondary" id="closeGameBtn">Close</button>
+            </div>
+        </div>
+
+       
+        <div class="control-buttons">
+            <button class="btn btn-secondary" id="pauseBtn">Pause</button>
+            <button class="btn btn-danger" id="quitBtn">Quit Game</button>
+        </div>
+    </div>
+
+ 
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js"></script>
+    
+   
+    <script src="WordScramble.js"></script>
+</body>
+</html>
